@@ -3,6 +3,9 @@ on:
   push:
     branches: [cloudflare-migration]
   workflow_dispatch:
+concurrency:
+  group: rupan-cloudflare-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -12,7 +15,6 @@ jobs:
     env:
       NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: build-only-placeholder
-      NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: pk_test_build_only
       NEXT_PUBLIC_APP_URL: https://newlupin.com
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
@@ -39,7 +41,6 @@ jobs:
     env:
       NEXT_PUBLIC_SUPABASE_URL: https://adpksztfayylowsdjkuu.supabase.co
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.RUPAN_SUPABASE_PUBLISHABLE_KEY }}
-      NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY: ${{ vars.RUPAN_STRIPE_PUBLISHABLE_KEY }}
       NEXT_PUBLIC_APP_URL: https://newlupin.com
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
@@ -53,7 +54,6 @@ jobs:
         run: |
           test ! -f .env.local
           test -n "$NEXT_PUBLIC_SUPABASE_ANON_KEY"
-          test -n "$NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Build Next.js for Cloudflare
