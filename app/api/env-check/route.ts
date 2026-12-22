@@ -10,10 +10,6 @@ export async function GET() {
       revision: process.env.K_REVISION ?? null,
       configuration: process.env.K_CONFIGURATION ?? null,
 
-      stripeSecretKeyExists: Boolean(
-        process.env.STRIPE_SECRET_KEY?.trim()
-      ),
-
       appUrl: process.env.APP_URL ?? null,
       publicAppUrl: process.env.NEXT_PUBLIC_APP_URL ?? null,
 
