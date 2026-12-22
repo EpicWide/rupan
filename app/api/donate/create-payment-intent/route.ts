@@ -19,7 +19,9 @@ function getStripe(): Stripe {
 
   if (
     !secretKey.startsWith("sk_live_") &&
-    !secretKey.startsWith("sk_test_")
+    !secretKey.startsWith("sk_test_") &&
+    !secretKey.startsWith("rk_live_") &&
+    !secretKey.startsWith("rk_test_")
   ) {
     throw new Error("Invalid STRIPE_SECRET_KEY.");
   }
