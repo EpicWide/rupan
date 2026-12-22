@@ -1445,10 +1445,6 @@ function Footer() {
             Privacy
           </Link>
 
-          <Link href="/donate" className="hover:text-zinc-950">
-            Donate
-          </Link>
-
           <Link href="/contact" className="hover:text-zinc-950">
             Contact
           </Link>
